@@ -3,66 +3,92 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PEPPA | Angie Rojas</title>
+<title>PEPPA WORLD | Angie Rojas</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Arial Black',sans-serif}
-body{background:#ffd6e8;min-height:100vh;overflow-x:hidden}
-.top{position:fixed;top:12px;right:15px;z-index:10}
-.top button{background:#fff;color:#ff4da6;border:3px solid #ff4da6;border-radius:50%;width:48px;height:48px;font-size:20px;cursor:pointer}
-.hero{text-align:center;padding:18px 15px 5px}
-.hero h1{font-size:52px;color:#fff;-webkit-text-stroke:3px #e60073;text-shadow:4px 4px 0 #ff8fc7;line-height:0.95}
+body{background:#ffe3f0;overflow-x:hidden;min-height:100vh}
+.nubes{position:fixed;inset:0;pointer-events:none;z-index:0}
+.nubes span{position:absolute;background:#fff;border-radius:50px;padding:8px 22px;font-size:22px;animation:flotar 6s ease-in-out infinite;box-shadow:0 4px 0 #ffc0e0}
+.nubes span:nth-child(1){top:8%;left:5%}
+.nubes span:nth-child(2){top:15%;right:8%;animation-delay:1s}
+.nubes span:nth-child(3){top:55%;left:3%;animation-delay:2s}
+.nubes span:nth-child(4){top:70%;right:4%;animation-delay:0.5s}
+@keyframes flotar{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-15px) rotate(2deg)}}
+@keyframes brillo{0%,100%{text-shadow:4px 4px 0 #ff4da6, 0 0 20px #ff8fc7}50%{text-shadow:4px 4px 0 #e60073, 0 0 40px #fff, 0 0 60px #ff4da6}}
+@keyframes rebote{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.05)}}
+@keyframes arcoiris{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
+.top{position:fixed;top:12px;right:12px;z-index:50;display:flex;gap:8px}
+.top button{background:#fff;border:3px solid #e60073;border-radius:50%;width:48px;height:48px;font-size:20px;cursor:pointer;box-shadow:3px 3px 0 #ff4da6}
+.hero{position:relative;z-index:2;text-align:center;padding:20px 12px 0}
+.badge-top{display:inline-block;background:#fff;color:#e60073;border:3px solid #e60073;padding:6px 16px;border-radius:20px;font-size:12px;transform:rotate(-2deg);box-shadow:3px 3px 0 #ff4da6;animation:rebote 2s infinite}
+.hero h1{font-size:64px;line-height:0.9;color:#fff;-webkit-text-stroke:3px #e60073;animation:brillo 2s infinite;margin-top:10px}
 .hero h1 span{color:#ff4da6;-webkit-text-stroke:3px #fff}
-.hero p{font-family:Arial;font-weight:bold;color:#8a0050;margin-top:8px}
-.portada{width:92%;max-width:620px;margin:12px auto;display:block;border:5px solid #fff;border-radius:30px;box-shadow:0 10px 0 #ff8fc7;object-fit:cover;background:#fff}
-.menu{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:15px}
-.menu button{background:#fff;color:#e60073;border:4px solid #e60073;padding:16px 28px;font-size:20px;border-radius:30px;cursor:pointer;box-shadow:5px 5px 0 #ff4da6}
-.menu button:hover{background:#e60073;color:#fff;transform:scale(1.08)}
-.stats{max-width:620px;margin:5px auto 20px;background:#fff;border:3px solid #e60073;border-radius:20px;padding:14px}
-.stats h3{color:#e60073;text-align:center;font-size:14px;margin-bottom:8px}
-.stats div{background:#ffe6f2;border-radius:20px;padding:7px 12px;margin:5px 0;display:flex;justify-content:space-between;font-size:13px}
-.stats div b{background:#e60073;color:#fff;padding:0 10px;border-radius:10px}
-.info{max-width:620px;margin:0 auto 20px;background:#fff;border:3px solid #e60073;border-radius:20px;padding:12px;text-align:center}
-.info p{font-family:Arial;font-weight:bold;color:#333;line-height:1.5}
-.info b{color:#e60073}
-.screen{position:fixed;inset:0;background:rgba(255,214,232,0.97);display:none;align-items:center;justify-content:center;padding:20px;z-index:30}
+.hero p{font-family:Arial;font-weight:900;color:#8a0050;margin-top:8px}
+.escenario{position:relative;z-index:2;width:94%;max-width:680px;margin:12px auto;perspective:800px}
+.peppa-main{width:100%;border-radius:35px;border:6px solid #fff;box-shadow:0 15px 0 #ff4da6, 0 25px 50px rgba(230,0,115,.35);transition:transform .2s;cursor:pointer;animation:arcoiris 10s linear infinite;animation-play-state:paused}
+.peppa-main:hover{animation-play-state:running}
+.charco{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);background:#fff;border:3px solid #e60073;padding:8px 20px;border-radius:30px;font-size:13px;box-shadow:3px 3px 0 #ff4da6;cursor:pointer}
+.charco:active{transform:translateX(-50%) scale(0.9)}
+.splash{position:fixed;pointer-events:none;z-index:99;font-size:30px;animation:splash 0.8s forwards}
+@keyframes splash{0%{transform:translate(-50%,-50%) scale(0.5);opacity:1}100%{transform:translate(-50%,-150%) scale(1.5);opacity:0}}
+.menu{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;max-width:680px;margin:35px auto 12px;padding:0 12px}
+.menu button{background:#fff;color:#e60073;border:4px solid #e60073;padding:18px 5px;border-radius:25px;font-size:17px;cursor:pointer;box-shadow:5px 5px 0 #ff4da6;animation:rebote 2.5s infinite}
+.menu button:nth-child(2){animation-delay:.4s;background:#e60073;color:#fff}
+.menu button:nth-child(3){animation-delay:.8s}
+.menu button:hover{transform:scale(1.1) rotate(-2deg)}
+.poderes{max-width:680px;margin:0 auto;padding:0 12px 15px;position:relative;z-index:2}
+.poder{margin:8px 0;background:#fff;border-radius:20px;padding:8px 12px;border:3px solid #ff8fc7;display:flex;align-items:center;gap:10px}
+.poder span{font-size:12px;min-width:130px;text-align:left;color:#e60073}
+.barra{flex:1;height:16px;background:#ffe6f2;border-radius:20px;overflow:hidden}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,#ff4da6,#ffd700,#ff4da6);border-radius:20px;animation:llenar 1.5s ease}
+@keyframes llenar{from{width:0}}
+.poder b{background:#e60073;color:#fff;padding:2px 10px;border-radius:10px}
+.cinta{background:#e60073;color:#fff;text-align:center;padding:10px;font-size:12px;transform:rotate(-1deg);margin:10px 0;box-shadow:0 4px 0 #ff4da6}
+.cinta marquee{font-family:Arial}
+.footer{text-align:center;padding:0 15px 25px;font-family:Arial;font-weight:bold;color:#8a0050;font-size:13px;line-height:1.5}
+.screen{position:fixed;inset:0;background:rgba(255,227,240,.97);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
 .screen.active{display:flex}
-.card{background:#fff;color:#333;border:4px solid #e60073;padding:22px;max-width:500px;border-radius:25px;text-align:center;box-shadow:8px 8px 0 #ff4da6;width:100%}
-.card h2{color:#e60073}
-.card p{font-family:Arial;font-weight:bold;line-height:1.6}
-.card img{width:100%;border-radius:15px;margin:10px 0}
-.back{background:#e60073;color:#fff;border:none;padding:12px 22px;border-radius:20px;margin-top:10px;cursor:pointer;font-size:16px}
-.badge{display:inline-block;background:#ffc0e0;padding:5px 10px;margin:4px;border:2px solid #e60073;border-radius:15px}
+.card{background:#fff;border:5px solid #e60073;padding:22px;max-width:500px;border-radius:30px;text-align:center;box-shadow:10px 10px 0 #ff4da6;width:100%}
+.card h2{color:#e60073;font-size:26px}
+.card p{font-family:Arial;font-weight:bold;line-height:1.6;color:#333}
+.card img{width:100%;border-radius:20px;margin:10px 0;border:3px solid #ffc0e0}
+.back{background:#e60073;color:#fff;border:none;padding:12px 24px;border-radius:20px;margin-top:10px;cursor:pointer;font-size:16px}
+.badge{display:inline-block;background:#ffc0e0;padding:6px 12px;margin:4px;border:2px solid #e60073;border-radius:15px}
 </style>
 </head>
 <body>
-<div class="top"><button onclick="toggleMusic()">🔊</button></div>
+<div class="nubes"><span>☁️</span><span>🌸</span><span>💦</span><span>🐷</span></div>
+<div class="top"><button onclick="toggleMusic()">🔊</button><button onclick="confetti()">🎉</button></div>
 
 <div class="hero">
-<h1>PEPPA<br><span>PIG</span></h1>
-<p>🐷 ANGIE VALENTINA ROJAS NIETO • Girardot 🇨🇴 🐷</p>
+<div class="badge-top">✨ BIENVENIDOS A MI MUNDO ✨</div>
+<h1>PEPPA<br><span>WORLD</span></h1>
+<p>ANGIE VALENTINA ROJAS NIETO • GIRARDOT 🇨🇴 • ¡LA CREADORA MÁS CUTE!</p>
 </div>
 
-<img class="portada" src="peppa2.png" alt="Peppa Pig Portada">
+<div class="escenario" id="escenario">
+<img class="peppa-main" id="peppaImg" src="peppa2.png" onclick="saltar(event)" alt="Peppa">
+<div class="charco" onclick="saltar(event)">💦 ¡TÓCAME! SALTA EN EL CHARCO 💦</div>
+</div>
 
 <div class="menu">
-<button onmouseover="playOink()" onclick="show('projects')">▶ PROJECTS</button>
-<button onmouseover="playOink()" onclick="show('skills')">▶ SKILLS</button>
-<button onmouseover="playOink()" onclick="show('about')">▶ ABOUT ME</button>
+<button onclick="show('projects')">🛹<br>PROJECTS</button>
+<button onclick="show('skills')">⭐<br>SKILLS</button>
+<button onclick="show('about')">🐷<br>ABOUT ME</button>
 </div>
 
-<div class="stats">
-<h3>✨ MIS PODERES ✨</h3>
-<div><span>🐷 Oink Attack</span><b>3</b></div>
-<div><span>💦 Splash Move</span><b>4</b></div>
-<div><span>🌸 Cute Power</span><b>5</b></div>
-<div><span>💖 Full-Power Oink</span><b>5</b></div>
+<div class="poderes">
+<div class="poder"><span>🐷 Oink Attack</span><div class="barra"><i style="width:60%"></i></div><b>3</b></div>
+<div class="poder"><span>💦 Splash Move</span><div class="barra"><i style="width:80%"></i></div><b>4</b></div>
+<div class="poder"><span>🌸 Cute Power</span><div class="barra"><i style="width:100%"></i></div><b>5</b></div>
 </div>
 
-<div class="info"><p>Hola! Soy <b>Angie</b>, me encanta Peppa, el rosado y crear páginas divertidas. <br>¡Elige una opción arriba! 👆</p></div>
+<div class="cinta"><marquee>🐷 ¡OINK OINK! • SOY ANGIE • ME ENCANTA CREAR • ESTA PÁGINA LA HICE YO SOLA • ¡QUEDÓ INCREÍBLE! • 🐷</marquee></div>
+<div class="footer">Hola! Soy Angie, de Girardot. Como Peppa, amo los retos y hacer cosas que nadie más hace.<br>👆 Toca la foto de Peppa y mira la magia 👆</div>
 
-<div id="projects" class="screen"><div class="card"><h2>🐽 MIS PROJECTS</h2><img src="peppa1.png"><p>• Suite Logica Web<br>• Productos de Belleza<br>• MATRIX_TIC<br>• Mi Hola Mundo</p><button class="back" onclick="hide()">⬅ VOLVER</button></div></div>
-<div id="skills" class="screen"><div class="card"><h2>⭐ MIS SKILLS</h2><p><span class="badge">HTML</span><span class="badge">CSS</span><span class="badge">JavaScript</span><span class="badge">GitHub</span><br><br>Nivel: ¡Experta en saltar charcos!</p><button class="back" onclick="hide()">⬅ VOLVER</button></div></div>
-<div id="about" class="screen"><div class="card"><h2>🐷 ABOUT ME</h2><img src="peppa2.png"><p>Hola! Soy Angie Valentina Rojas Nieto, de Girardot, Colombia. Como Peppa, me encanta divertirme, saltar en charcos de barro y hacer páginas cute como un juego.</p><button class="back" onclick="hide()">⬅ VOLVER</button></div></div>
+<div id="projects" class="screen"><div class="card"><h2>🛹 MIS PROJECTS</h2><img src="peppa1.png"><p>• Suite Logica Web<br>• Productos de Belleza<br>• MATRIX_TIC<br>• Mi Hola Mundo</p><button class="back" onclick="hide()">⬅ VOLVER AL MUNDO</button></div></div>
+<div id="skills" class="screen"><div class="card"><h2>⭐ MIS SKILLS</h2><p><span class="badge">HTML</span><span class="badge">CSS</span><span class="badge">JavaScript</span><span class="badge">GitHub</span><br><br>¡Nivel 100! Nadie me detiene 💖</p><button class="back" onclick="hide()">⬅ VOLVER AL MUNDO</button></div></div>
+<div id="about" class="screen"><div class="card"><h2>🐷 ABOUT ME</h2><img src="peppa2.png"><p>Soy Angie Valentina Rojas Nieto, de Girardot, Colombia. Mi sueño es ser la mejor creando páginas que parezcan juegos y dejar a todos con la boca abierta.</p><button class="back" onclick="hide()">⬅ VOLVER AL MUNDO</button></div></div>
 
 <audio id="bgMusic" loop><source src="https://cdn.pixabay.com/audio/2023/09/12/audio_123.mp3" type="audio/mpeg"></audio>
 <script>
@@ -70,7 +96,34 @@ let musicOn=false;const music=document.getElementById('bgMusic');
 function toggleMusic(){musicOn=!musicOn;if(musicOn){music.play();}else{music.pause();}}
 function show(id){playOink();document.getElementById(id).classList.add('active');}
 function hide(){playOink();document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));}
-function playOink(){const ctx=new (window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(400,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(200,ctx.currentTime+0.12);const g=ctx.createGain();g.gain.setValueAtTime(0.08,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.01,ctx.currentTime+0.12);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+0.12);}
+function playOink(){const ctx=new (window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(500,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(180,ctx.currentTime+0.15);const g=ctx.createGain();g.gain.setValueAtTime(0.1,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.01,ctx.currentTime+0.15);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+0.15);}
+function saltar(e){
+  playOink();
+  const img=document.getElementById('peppaImg');
+  img.style.transform='translateY(-25px) rotate(-3deg) scale(1.05)';
+  setTimeout(()=>img.style.transform='',300);
+  const emojis=['💦','🐷','🌸','✨','💖','💦'];
+  for(let i=0;i<8;i++){
+    const s=document.createElement('div');
+    s.className='splash'; s.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    s.style.left=(e.clientX + (Math.random()*100-50))+'px'; s.style.top=e.clientY+'px';
+    document.body.appendChild(s); setTimeout(()=>s.remove(),800);
+  }
+}
+function confetti(){
+  for(let i=0;i<20;i++){
+    const s=document.createElement('div'); s.className='splash'; s.textContent=['🎉','🌸','💖','🐷','✨'][Math.floor(Math.random()*5)];
+    s.style.left=(Math.random()*window.innerWidth)+'px'; s.style.top='20px'; document.body.appendChild(s); setTimeout(()=>s.remove(),900);
+  } playOink();
+}
+// Efecto 3D al mover el celular / mouse
+document.getElementById('escenario').addEventListener('mousemove', (e)=>{
+  const r=e.currentTarget.getBoundingClientRect();
+  const x=(e.clientX - r.left)/r.width - 0.5;
+  const y=(e.clientY - r.top)/r.height - 0.5;
+  document.getElementById('peppaImg').style.transform=`rotateY(${x*12}deg) rotateX(${-y*12}deg) scale(1.03)`;
+});
+document.getElementById('escenario').addEventListener('mouseleave', ()=>{document.getElementById('peppaImg').style.transform='';});
 </script>
 </body>
 </html>
