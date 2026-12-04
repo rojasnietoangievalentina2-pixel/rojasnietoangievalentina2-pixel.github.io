@@ -3,78 +3,105 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PEPPA | Angie Rojas</title>
+<title>PEPPA SELECT | Angie Rojas</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Arial Black',sans-serif}
-body{background:#ffc0e0;overflow-x:hidden}
-.bg{position:fixed;inset:0;background:linear-gradient(#aeeaff 0%, #ffc0e0 55%, #ff8fc7 100%);z-index:-1}
-header{position:fixed;top:15px;right:15px;z-index:10}
-#muteBtn{background:#fff;color:#ff4da6;border:3px solid #ff4da6;border-radius:50%;width:55px;height:55px;font-size:24px;cursor:pointer}
-.screen{display:none;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+body{background:#2b0a1e;color:#fff;overflow:hidden;height:100vh}
+.bg{position:fixed;inset:0;background:radial-gradient(circle at 30% 20%, #ff8fc7, #e60073 45%, #2b0a1e 100%);z-index:-1}
+.bg:before{content:"PEPPA";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-5deg);font-size:180px;color:rgba(255,255,255,0.06);letter-spacing:10px}
+.top{position:fixed;top:10px;right:15px;z-index:20;display:flex;gap:8px}
+.top button{background:#fff;color:#e60073;border:3px solid #e60073;border-radius:50%;width:45px;height:45px;font-size:20px;cursor:pointer}
+.main{display:flex;height:100vh}
+.left{flex:1.2;position:relative;display:flex;align-items:flex-end;justify-content:center}
+.vertical{position:absolute;left:8px;top:0;bottom:0;display:flex;align-items:center;writing-mode:vertical-rl;transform:rotate(180deg);font-size:48px;letter-spacing:2px;color:#fff;text-shadow:3px 3px 0 #e60073;line-height:1}
+.big-peppa{width:88%;max-width:520px;z-index:2;filter:drop-shadow(0 15px 0 rgba(0,0,0,0.25));border-radius:30px}
+.stats{position:absolute;left:95px;bottom:22px;z-index:3;width:62%}
+.stats div{background:rgba(230,0,115,0.9);border-radius:0 20px 20px 0;padding:5px 10px;margin:4px 0;display:flex;justify-content:space-between;font-size:12px;box-shadow:3px 3px 0 #fff}
+.stats div b{background:#fff;color:#e60073;padding:0 8px;border-radius:10px}
+.stats small{display:block;font-size:10px;color:#ffd1e8;margin-left:5px}
+.right{flex:1;display:flex;flex-direction:column;justify-content:center;padding:15px;gap:10px}
+.title{text-align:right;font-size:13px;color:#ffc0e0;letter-spacing:2px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;transform:skewX(-8deg)}
+.cell{background:#fff;border:3px solid #ff8fc7;aspect-ratio:1;overflow:hidden;cursor:pointer;border-radius:8px;position:relative}
+.cell img{width:100%;height:100%;object-fit:cover}
+.cell:hover{transform:scale(1.1);border-color:#fff;z-index:5}
+.cell.selected{border:4px solid #fff;box-shadow:0 0 0 3px #e60073, 0 0 20px #ff4da6}
+.cell.mystery{background:#2b0a1e;display:flex;align-items:center;justify-content:center;font-size:38px}
+.menu-bottom{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.menu-bottom button{background:#fff;color:#e60073;border:3px solid #e60073;padding:10px 16px;border-radius:20px;font-size:13px;cursor:pointer;box-shadow:4px 4px 0 #ff4da6}
+.menu-bottom button:hover{background:#e60073;color:#fff}
+.info{position:absolute;bottom:125px;left:95px;z-index:3;background:#fff;color:#e60073;padding:8px 14px;border-radius:20px;border:3px solid #e60073;font-size:12px}
+.info span{color:#333;font-family:Arial;font-weight:bold}
+.screen{position:fixed;inset:0;background:rgba(43,10,30,0.95);display:none;align-items:center;justify-content:center;padding:20px;z-index:30}
 .screen.active{display:flex}
-h1{font-size:50px;color:#fff;-webkit-text-stroke:3px #e60073;text-shadow:5px 5px 0 #ff4da6;line-height:1}
-h1 span{color:#ff4da6;-webkit-text-stroke:3px #fff}
-.subtitle{background:#fff;color:#e60073;padding:8px 20px;margin:12px 0;border-radius:20px;border:3px solid #e60073}
-.fotos{display:flex;gap:12px;align-items:center;justify-content:center;margin:10px 0}
-.fotos img{width:105px;height:105px;object-fit:cover;border-radius:50%;border:4px solid #fff;box-shadow:0 4px 0 #e60073;background:#fff}
-.fotos .centro{width:135px;height:135px;border-color:#e60073}
-.info{background:#fff;border:3px solid #e60073;border-radius:20px;padding:12px 18px;margin:10px 0}
-.info b{color:#e60073}
-.info p{font-family:Arial;font-weight:bold;color:#333;line-height:1.4}
-.menu{display:flex;flex-direction:column;gap:12px;margin-top:12px}
-.menu button{background:#fff;color:#e60073;border:4px solid #e60073;padding:14px 40px;font-size:21px;cursor:pointer;border-radius:30px;box-shadow:6px 6px 0 #ff4da6}
-.menu button:hover{background:#e60073;color:#fff;transform:scale(1.1)}
-.card{background:#fff;color:#333;border:4px solid #e60073;padding:22px;max-width:500px;box-shadow:8px 8px 0 #ff4da6;border-radius:25px}
-.card h2{color:#e60073;margin-bottom:10px}
+.card{background:#fff;color:#333;border:4px solid #e60073;padding:22px;max-width:480px;border-radius:25px;text-align:center;box-shadow:8px 8px 0 #ff4da6}
+.card h2{color:#e60073}
 .card p{font-family:Arial;font-weight:bold;line-height:1.6}
-.card img{width:100%;border-radius:15px;margin:10px 0;border:3px solid #ffc0e0}
-.back{margin-top:15px;background:#e60073;color:#fff;padding:10px 20px;border:none;border-radius:20px;cursor:pointer}
-.badge{display:inline-block;background:#ffc0e0;padding:5px 10px;margin:5px;border:2px solid #e60073;border-radius:15px}
+.card img{width:100%;border-radius:15px;margin:10px 0}
+.back{background:#e60073;color:#fff;border:none;padding:10px 20px;border-radius:20px;margin-top:10px;cursor:pointer}
+.badge{display:inline-block;background:#ffc0e0;padding:5px 10px;margin:4px;border:2px solid #e60073;border-radius:15px}
+@media(max-width:700px){.vertical{font-size:28px}.stats{width:70%;left:60px}.big-peppa{width:95%} .bg:before{font-size:100px}}
 </style>
 </head>
 <body>
 <div class="bg"></div>
-<header><button id="muteBtn" onclick="toggleMusic()">🔊</button></header>
+<div class="top"><button onclick="toggleMusic()">🔊</button></div>
 
-<div id="menuScreen" class="screen active">
-<h1>PEPPA<br><span>START!</span></h1>
-<div class="subtitle">🐷 ANGIE ROJAS • ¡Oink Oink! 🐷</div>
+<div class="main">
+  <div class="left">
+    <div class="vertical">PEPPA PIG</div>
+    <img class="big-peppa" src="peppa1.png" alt="Peppa Pig">
+    <div class="info">🐷 <b>ANGIE ROJAS</b> <span>• De Girardot 🇨🇴 • Nivel Cute</span></div>
+    <div class="stats">
+      <small>Muddy Puddle Jump - Nivel 3</small>
+      <div><span>✨ Oink Attack</span><b>3</b></div>
+      <div><span>💦 Splash Move</span><b>4</b></div>
+      <div><span>🌸 Cute Power</span><b>5</b></div>
+      <div><span>💖 Full-Power Oink</span><b>5</b></div>
+    </div>
+  </div>
 
-<div class="fotos">
-<img src="peppa1.png" alt="Peppa">
-<img class="centro" src="peppa2.png" alt="Peppa y George">
-<img src="peppa1.png" alt="Peppa">
+  <div class="right">
+    <div class="title">ELIGE TU PERSONAJE 💖</div>
+    <div class="grid">
+      <div class="cell"><img src="peppa2.png"></div>
+      <div class="cell"><img src="peppa1.png"></div>
+      <div class="cell"><img src="peppa2.png"></div>
+      <div class="cell"><img src="peppa1.png"></div>
+      <div class="cell"><img src="peppa1.png"></div>
+      <div class="cell"><img src="peppa2.png"></div>
+      <div class="cell"><img src="peppa1.png"></div>
+      <div class="cell"><img src="peppa2.png"></div>
+      <div class="cell"><img src="peppa2.png"></div>
+      <div class="cell"><img src="peppa1.png"></div>
+      <div class="cell selected"><img src="peppa2.png"></div>
+      <div class="cell"><img src="peppa1.png"></div>
+      <div class="cell"><img src="peppa1.png"></div>
+      <div class="cell"><img src="peppa2.png"></div>
+      <div class="cell"><img src="peppa1.png"></div>
+      <div class="cell mystery">?</div>
+    </div>
+    <div class="menu-bottom">
+      <button onclick="show('projects')">▶ PROJECTS</button>
+      <button onclick="show('skills')">▶ SKILLS</button>
+      <button onclick="show('about')">▶ ABOUT ME</button>
+    </div>
+    <p style="text-align:right;font-family:Arial;font-size:12px;color:#ffc0e0">Haz click en los cuadritos, suena ¡Oink! 🐷</p>
+  </div>
 </div>
 
-<div class="info">
-<p>👋 Hola! Soy <b>Angie Valentina Rojas Nieto</b><br>📍 De Girardot, Colombia 🇨🇴<br>💖 Me encanta Peppa, el rosado y crear paginas divertidas</p>
-</div>
-
-<div class="menu">
-<button onmouseover="playOink()" onclick="show('projects')">▶ PROJECTS</button>
-<button onmouseover="playOink()" onclick="show('skills')">▶ SKILLS</button>
-<button onmouseover="playOink()" onclick="show('about')">▶ ABOUT ME</button>
-</div>
-</div>
-
-<div id="projects" class="screen">
-<div class="card"><h2>🐽 MIS PROJECTS</h2><img src="peppa1.png"><p>• Suite Logica Web<br>• Productos de Belleza<br>• MATRIX_TIC<br>• Mi Hola Mundo</p><button class="back" onclick="show('menuScreen')">⬅ BACK</button></div>
-</div>
-
-<div id="skills" class="screen">
-<div class="card"><h2>⭐ MIS SKILLS</h2><p><span class="badge">HTML</span><span class="badge">CSS</span><span class="badge">JavaScript</span><span class="badge">GitHub</span><br><br>Nivel: ¡Experta en saltar charcos!</p><button class="back" onclick="show('menuScreen')">⬅ BACK</button></div>
-</div>
-
-<div id="about" class="screen">
-<div class="card"><h2>🐷 ABOUT ME</h2><img src="peppa2.png"><p>Hola! Soy Angie, de Girardot, Colombia. Como Peppa, me encanta divertirme, saltar en charcos de barro y aprender cosas nuevas. Mi meta: hacer paginas bonitas y divertidas como un juego.</p><button class="back" onclick="show('menuScreen')">⬅ BACK</button></div>
-</div>
+<div id="projects" class="screen"><div class="card"><h2>🐽 MIS PROJECTS</h2><img src="peppa2.png"><p>• Suite Logica Web<br>• Productos de Belleza<br>• MATRIX_TIC<br>• Mi Hola Mundo</p><button class="back" onclick="hide()">⬅ BACK</button></div></div>
+<div id="skills" class="screen"><div class="card"><h2>⭐ MIS SKILLS</h2><p><span class="badge">HTML</span><span class="badge">CSS</span><span class="badge">JavaScript</span><span class="badge">GitHub</span><br><br>Nivel: ¡Experta en saltar charcos!</p><button class="back" onclick="hide()">⬅ BACK</button></div></div>
+<div id="about" class="screen"><div class="card"><h2>🐷 ABOUT ME</h2><img src="peppa1.png"><p>Hola! Soy Angie Valentina Rojas Nieto, de Girardot, Colombia. Como Peppa, me encanta divertirme, saltar en charcos de barro y hacer paginas cute como un juego.</p><button class="back" onclick="hide()">⬅ BACK</button></div></div>
 
 <audio id="bgMusic" loop><source src="https://cdn.pixabay.com/audio/2023/09/12/audio_123.mp3" type="audio/mpeg"></audio>
 <script>
 let musicOn=false;const music=document.getElementById('bgMusic');
-function toggleMusic(){musicOn=!musicOn;document.getElementById('muteBtn').textContent=musicOn?'🔊':'🔇';if(musicOn){music.play();}else{music.pause();}}
-function show(id){playOink();document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function toggleMusic(){musicOn=!musicOn;if(musicOn){music.play();}else{music.pause();}}
+function show(id){playOink();document.getElementById(id).classList.add('active');}
+function hide(){playOink();document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));}
 function playOink(){const ctx=new (window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(400,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(200,ctx.currentTime+0.12);const g=ctx.createGain();g.gain.setValueAtTime(0.08,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.01,ctx.currentTime+0.12);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+0.12);}
+document.querySelectorAll('.cell').forEach(c=>{c.addEventListener('click',()=>{document.querySelectorAll('.cell').forEach(x=>x.classList.remove('selected'));c.classList.add('selected');playOink();})});
 </script>
 </body>
 </html>
