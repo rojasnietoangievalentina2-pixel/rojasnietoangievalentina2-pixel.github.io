@@ -3,135 +3,143 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PEPPA WORLD - Angie Valentina</title>
+<title>Angie Valentina | Peppa World</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif;}
-  body{background:#ffd6e8;}
-  /* BARRA SUPERIOR */
-  .top{
-    background:#ff007f;color:white;padding:12px 20px;
-    display:flex;justify-content:space-between;align-items:center;
-  }
-  .top b{font-size:20px;letter-spacing:1px;}
-  .top span{background:white;color:#ff007f;padding:6px 14px;border-radius:20px;font-weight:bold;font-size:13px;}
-  /* TITULO PEPPA WORLD */
-  .titulo{text-align:center;padding:30px 10px 10px;}
-  .titulo h1{font-size:65px;line-height:0.9;color:white;-webkit-text-stroke:3px #ff007f;text-shadow:4px 4px 0 #ff007f;}
-  .titulo p{margin-top:15px;font-weight:bold;color:#7a0040;font-size:14px;letter-spacing:1px;}
-  /* TARJETA HOLA SOY ANGIE - MEJORADA */
-  .card-angie{
-    max-width:850px;margin:25px auto;background:white;
-    border:3px solid #ff007f;border-radius:25px;
-    padding:25px;display:flex;gap:22px;align-items:center;
-    box-shadow:6px 6px 0 #ff007f;
-  }
-  .card-angie img{
-    width:160px;height:160px;object-fit:cover;border-radius:50%;
-    border:4px solid #ff007f;flex-shrink:0;
-  }
-  .card-angie h2{color:#e6006b;font-size:28px;}
-  .card-angie p{color:#444;line-height:1.6;margin:10px 0;font-size:16px;}
-  .card-angie .datos{font-size:14px;color:#888;font-weight:bold;}
-  .btn-rosa{background:#ff007f;color:white;padding:11px 20px;border-radius:25px;text-decoration:none;font-weight:bold;display:inline-block;}
-  .btn-blanco{background:white;color:#ff007f;border:2px solid #ff007f;padding:10px 18px;border-radius:25px;text-decoration:none;font-weight:bold;display:inline-block;margin-left:8px;}
-  /* PROYECTOS */
-  .seccion{max-width:900px;margin:35px auto;padding:0 15px;}
-  .seccion h2{color:#e6006b;font-size:28px;}
-  .seccion small{font-weight:bold;}
-  .proyectos{display:flex;gap:18px;overflow-x:auto;padding:20px 5px;}
-  .proyecto{
-    min-width:250px;background:white;border:3px solid #ff007f;
-    border-radius:20px;overflow:hidden;flex-shrink:0;
-  }
-  .proyecto .img{height:180px;background:#ffe3ef;display:flex;align-items:center;justify-content:center;font-size:60px;}
-  .proyecto .txt{padding:15px;}
-  .proyecto span{background:#ffe3ef;color:#e6006b;padding:4px 10px;border-radius:15px;font-size:12px;font-weight:bold;}
-  .proyecto h3{margin:10px 0 5px;font-size:18px;}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI', Arial, sans-serif;}
+  body{background:#fff0f6;color:#333;}
+  /* NAVEGACION */
+  nav{background:#ff007f;padding:14px 25px;position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;}
+  nav b{color:white;font-size:20px;}
+  nav div{display:flex;gap:8px;flex-wrap:wrap;}
+  nav a{background:white;color:#ff007f;text-decoration:none;padding:8px 14px;border-radius:20px;font-weight:bold;font-size:14px;}
+  nav a:hover{background:#111;color:white;}
+  /* HERO - HOLA SOY ANGIE MEJORADO */
+  .hero{max-width:1000px;margin:35px auto;background:white;border-radius:30px;overflow:hidden;display:flex;box-shadow:0 15px 40px rgba(255,0,127,0.15);}
+  .hero-foto{width:42%;min-height:380px;position:relative;background:#ffd6e8;}
+  .hero-foto img{width:100%;height:100%;object-fit:cover;display:block;}
+  .hero-foto span{position:absolute;bottom:15px;left:15px;background:#ff007f;color:white;padding:8px 14px;border-radius:20px;font-weight:bold;font-size:13px;}
+  .hero-texto{width:58%;padding:35px;}
+  .hero-texto .etiqueta{background:#ffe3ef;color:#ff007f;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold;letter-spacing:1px;}
+  .hero-texto h1{font-size:38px;line-height:1.1;margin:15px 0 10px;}
+  .hero-texto h1 i{color:#ff007f;font-style:normal;}
+  .hero-texto p{color:#666;line-height:1.6;}
+  /* DATOS ORGANIZADOS - EDAD Y ESTUDIO BIEN PUESTOS */
+  .datos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0;}
+  .dato{background:#fff5fa;border:1px solid #ffd6e8;padding:12px 14px;border-radius:15px;}
+  .dato small{color:#999;font-weight:bold;font-size:11px;letter-spacing:1px;}
+  .dato b{display:block;font-size:16px;margin-top:3px;color:#222;}
+  .btn-rosa{display:inline-block;background:#ff007f;color:white;padding:12px 24px;border-radius:25px;text-decoration:none;font-weight:bold;}
+  .btn-negro{display:inline-block;background:#111;color:white;padding:12px 24px;border-radius:25px;text-decoration:none;font-weight:bold;margin-left:8px;}
+  /* SECCIONES */
+  section{max-width:1000px;margin:30px auto;padding:0 20px;}
+  h2{font-size:27px;margin-bottom:5px;}
+  h2 i{color:#ff007f;font-style:normal;}
+  .sub{color:#888;margin-bottom:18px;}
+  /* PROYECTOS CON TUS FOTOS DE PEPPA - NO BORRADAS */
+  .grid-proyectos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+  .proyecto{background:white;border-radius:20px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,0.07);}
+  .proyecto img{width:100%;height:170px;object-fit:cover;display:block;}
+  .proyecto .txt{padding:16px;}
+  .proyecto span{background:#ffe3ef;color:#ff007f;padding:4px 10px;border-radius:15px;font-size:11px;font-weight:bold;}
+  .proyecto h3{margin:10px 0 5px;}
   .proyecto p{color:#666;font-size:14px;line-height:1.5;}
-  .proyecto a{display:block;background:#ff007f;color:white;text-align:center;padding:11px;text-decoration:none;font-weight:bold;margin:15px;border-radius:25px;}
-  /* SOBRE MI / HABILIDADES / CONTACTO */
-  .box{background:white;border:3px solid #ff007f;border-radius:25px;padding:25px;margin:20px 0;}
-  .box h2{margin-bottom:10px;}
-  .box p{color:#555;line-height:1.6;}
-  .skills span{display:inline-block;background:#ffe3ef;padding:8px 14px;border-radius:20px;margin:5px;font-weight:bold;color:#7a0040;}
-  footer{text-align:center;padding:25px;color:#7a0040;font-weight:bold;}
-  @media(max-width:650px){
-    .card-angie{flex-direction:column;text-align:center;}
-    .titulo h1{font-size:48px;}
-  }
+  .proyecto a{display:block;background:#ff007f;color:white;text-align:center;padding:11px;margin:0 16px 16px;text-decoration:none;font-weight:bold;border-radius:25px;}
+  /* HABILIDADES Y CONTACTO */
+  .caja{background:white;padding:25px;border-radius:25px;box-shadow:0 8px 20px rgba(0,0,0,0.06);margin-bottom:20px;}
+  .skills span{display:inline-block;background:#ffe3ef;padding:9px 15px;border-radius:20px;margin:5px;font-weight:bold;color:#7a0040;}
+  .contacto{background:#111;color:white;padding:30px;border-radius:25px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px;}
+  .contacto p{color:#ddd;margin:6px 0;}
+  footer{text-align:center;padding:25px;color:#999;}
+  @media(max-width:700px){.hero{flex-direction:column;}.hero-foto,.hero-texto{width:100%;}.hero-foto{height:320px;min-height:320px;}}
 </style>
 </head>
 <body>
 
-<div class="top"><b>🐷 PEPPA WORLD</b><span>✨ by Angie</span></div>
-
-<div class="titulo">
-  <h1>PEPPA<br>WORLD</h1>
-  <p>ANGIE VALENTINA ROJAS NIETO • FLANDES, TOLIMA • SALTA EN CHARCOS CONMIGO</p>
-</div>
-
-<!-- HOLA SOY ANGIE MEJORADA CON TU FOTO -->
-<div class="card-angie" id="inicio">
-  <img src="foto.jpg" alt="Angie Valentina Rojas Nieto">
+<nav>
+  <b>🐷 PEPPA WORLD</b>
   <div>
-    <h2>Hola, soy Angie 💖</h2>
-    <p class="datos">18 AÑOS • FLANDES, TOLIMA • ESTUDIANTE SENA ADSO + INGLÉS</p>
-    <p>No soy como los demás. Yo creo páginas que parecen juegos, con mucho rosado, mucha diversión y mucho estilo. Estudio Análisis y Desarrollo de Software en el SENA y mi sueño es ser una gran desarrolladora.</p>
-    <a class="btn-rosa" href="#proyectos">Ver mis proyectos 🐷</a>
-    <a class="btn-blanco" href="#sobre-mi">Conóceme más</a>
+    <a href="#inicio">Inicio</a>
+    <a href="#sobre-mi">Sobre Mí</a>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</nav>
+
+<!-- HOLA SOY ANGIE - CON TU FOTO -->
+<div class="hero" id="inicio">
+  <div class="hero-foto">
+    <img src="foto.jpg" alt="Angie Valentina Rojas Nieto">
+    <span>✨ Angie Valentina</span>
+  </div>
+  <div class="hero-texto">
+    <span>PORTAFOLIO PERSONAL • PEPPA WORLD</span>
+    <h1>Hola, soy <i>Angie Valentina</i> Rojas Nieto</h1>
+    <p>Bienvenida a mi mundo. Me encanta crear, aprender y hacer páginas que se sientan divertidas y con mucho estilo.</p>
+
+    <!-- EDAD Y ESTUDIO ORGANIZADOS -->
+    <div class="datos">
+      <div class="dato"><small>🎂 EDAD</small><b>18 años</b></div>
+      <div class="dato"><small>📍 UBICACIÓN</small><b>Flandes, Tolima</b></div>
+      <div class="dato"><small>🎓 FORMACIÓN</small><b>ADSO • SENA</b></div>
+      <div class="dato"><small>🌍 IDIOMA</small><b>Inglés</b></div>
+    </div>
+
+    <a class="btn-rosa" href="#proyectos">Ver mis proyectos</a>
+    <a class="btn-negro" href="#contacto">Contactarme</a>
   </div>
 </div>
 
-<div class="seccion" id="proyectos">
-  <h2>🐷 Mis proyectos con fotos</h2>
-  <small>👉 Desliza para el lado y dale click a uno para verlo grande 👈</small>
-  <div class="proyectos">
-    <div class="proyecto">
-      <div class="img">🧮</div>
-      <div class="txt"><span>HTML • CSS • JS</span><h3>Calculadora Sencilla</h3><p>Mi primera calculadora, suma, resta, multiplica y divide.</p></div>
-      <a href="#">Ver grande ✨</a>
-    </div>
-    <div class="proyecto">
-      <div class="img">📚</div>
-      <div class="txt"><span>HTML • CSS • JS</span><h3>Calculadora de Ejercicios</h3><p>Para hacer tareas de mate sin llorar.</p></div>
-      <a href="#">Ver grande ✨</a>
-    </div>
-    <div class="proyecto">
-      <div class="img">🧠</div>
-      <div class="txt"><span>LÓGICA</span><h3>Suite Lógica Web</h3><p>Retos de lógica para entrenar el cerebro.</p></div>
-      <a href="#">Ver grande ✨</a>
-    </div>
-    <div class="proyecto">
-      <div class="img">🛍️</div>
-      <div class="txt"><span>TIENDA</span><h3>Productos de Belleza</h3><p>Mi tienda cute de maquillaje y más.</p></div>
-      <a href="#">Ver grande ✨</a>
-    </div>
-  </div>
-</div>
-
-<div class="seccion" id="sobre-mi">
-  <div class="box">
-    <h2>🐷 Sobre Mí</h2>
-    <p>Hola, soy Angie Valentina Rojas Nieto, tengo 18 años y vivo en Flandes, Tolima. Estudio Inglés y ADSO en el SENA. Me encanta el rosado, crear páginas bonitas y aprender tecnología.</p>
+<section id="sobre-mi">
+  <div class="caja">
+    <h2>Sobre <i>Mí</i></h2>
+    <p style="color:#666;line-height:1.7;">Soy Angie Valentina Rojas Nieto, de Flandes, Tolima. Actualmente me estoy formando en <b>Análisis y Desarrollo de Software (ADSO) en el SENA</b> y fortaleciendo mi <b>Inglés</b>. Me gusta combinar lo creativo con la tecnología para crear proyectos que me representen.</p>
     <br>
-    <h2>⭐ Mis Habilidades</h2>
+    <h2>Mis <i>Habilidades</i></h2>
     <div class="skills">
       <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>GitHub</span><span>Bases de Datos</span><span>Inglés</span><span>Creatividad</span>
     </div>
   </div>
+</section>
 
-  <div class="box" id="contacto">
-    <h2>💌 Contacto</h2>
-    <p>📍 Flandes, Tolima - Colombia<br>
-    📞 3114515921<br>
-    📧 rojasnietoangievalentina2@gmail.com</p>
-    <br>
-    <a class="btn-rosa" href="mailto:rojasnietoangievalentina2@gmail.com">Enviarme un correo</a>
-    <a class="btn-blanco" href="#inicio">Volver al inicio ⬆️</a>
+<!-- PROYECTOS CON TUS FOTOS DE PEPPA -->
+<section id="proyectos">
+  <h2>Mis <i>Proyectos</i></h2>
+  <p class="sub">Con mis fotos de Peppa que ya tienes en tu carpeta, no se borró ninguna.</p>
+  <div class="grid-proyectos">
+    <div class="proyecto">
+      <img src="peppa1.png" alt="Proyecto 1">
+      <div class="txt"><span>HTML • CSS • JS</span><h3>Calculadora Sencilla</h3><p>Suma, resta, multiplica y divide fácil y rápido.</p></div>
+      <a href="#">Ver grande ✨</a>
+    </div>
+    <div class="proyecto">
+      <img src="peppa2.png" alt="Proyecto 2">
+      <div class="txt"><span>HTML • CSS • JS</span><h3>Calculadora de Ejercicios</h3><p>Para hacer tareas sin complicarse.</p></div>
+      <a href="#">Ver grande ✨</a>
+    </div>
+    <div class="proyecto">
+      <img src="peppa1.png" alt="Proyecto 3">
+      <div class="txt"><span>LÓGICA</span><h3>Suite Lógica Web</h3><p>Retos de lógica para entrenar el cerebro.</p></div>
+      <a href="#">Ver grande ✨</a>
+    </div>
+    <div class="proyecto">
+      <img src="peppa2.png" alt="Proyecto 4">
+      <div class="txt"><span>TIENDA</span><h3>Productos de Belleza</h3><p>Mi tienda cute de maquillaje y más.</p></div>
+      <a href="#">Ver grande ✨</a>
+    </div>
   </div>
-</div>
+</section>
 
-<footer>© 2026 Angie Valentina Rojas Nieto - Hecho con ❤️ estilo Peppa World</footer>
+<section id="contacto">
+  <div class="contacto">
+    <div><h2 style="color:white;">¿Hablamos? 💌</h2><p>Estoy abierta a aprender y a nuevos proyectos.</p></div>
+    <div>
+      <p>📍 Flandes, Tolima - Colombia</p>
+      <p>📞 3114515921</p>
+      <p>📧 rojasnietoangievalentina2@gmail.com</p>
+    </div>
+  </div>
+</section>
 
+<footer>© 2026 Angie Valentina Rojas Nieto - Peppa World</footer>
 </body>
 </html>
