@@ -3,124 +3,112 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PEPPA WORLD 💖 Angie Rojas</title>
+<title>Angie Valentina | Portafolio Peppa Style</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#ffd6e8}
-.topbar{background:#e60073;color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
-.topbar b{font-family:'Arial Black';font-size:20px;letter-spacing:1px}
-.topbar span{font-size:12px;background:#fff;color:#e60073;padding:6px 12px;border-radius:20px;font-weight:bold}
-.hero{text-align:center;padding:20px 15px 5px}
-.hero h1{font-family:'Arial Black';font-size:52px;line-height:.85;color:#fff;-webkit-text-stroke:3px #e60073;text-shadow:5px 5px 0 #ff8fc7}
-.hero h1 i{color:#ff4da6;-webkit-text-stroke:3px #fff;font-style:normal}
-.hero p{font-weight:900;color:#8a0050;margin-top:8px;font-size:13px}
-.perfil{max-width:950px;margin:18px auto;padding:0 15px;display:flex;gap:15px;align-items:center;background:#fff;border:4px solid #e60073;border-radius:30px;padding:15px;box-shadow:7px 7px 0 #ff4da6}
-.perfil .marco{position:relative;flex-shrink:0}
-.perfil .yo{width:110px;height:110px;object-fit:cover;border-radius:50%;border:4px solid #e60073}
-.perfil .corazon{position:absolute;bottom:0;right:0;background:#e60073;color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:3px solid #fff;font-size:18px}
-.perfil h2{font-family:'Arial Black';color:#e60073;font-size:20px}
-.perfil p{color:#555;font-size:13px;line-height:1.5;margin-top:4px}
-.perfil .btns{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
-.perfil .btns button{background:#e60073;color:#fff;border:none;padding:9px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
-.perfil .btns button:nth-child(2){background:#fff;color:#e60073;border:2px solid #e60073}
-.seccion{max-width:950px;margin:18px auto;padding:0 15px}
-.seccion h2{font-family:'Arial Black';color:#e60073;font-size:22px;margin-bottom:3px}
-.seccion > p{color:#8a0050;font-weight:bold;font-size:12px;margin-bottom:12px}
-.carrusel{display:flex;gap:14px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}
-.carrusel::-webkit-scrollbar{height:8px}
-.carrusel::-webkit-scrollbar-thumb{background:#e60073;border-radius:20px}
-.tarjeta{min-width:250px;max-width:250px;background:#fff;border:4px solid #e60073;border-radius:25px;overflow:hidden;scroll-snap-align:start;cursor:pointer;box-shadow:5px 5px 0 #ff4da6}
-.tarjeta img{width:100%;height:150px;object-fit:cover;border-bottom:4px solid #ffc0e0}
-.tarjeta .cuerpo{padding:12px}
-.tarjeta small{background:#ffe6f2;color:#e60073;padding:4px 8px;border-radius:10px;font-weight:bold;font-size:10px}
-.tarjeta h3{font-size:15px;margin:8px 0 4px;color:#222}
-.tarjeta p{font-size:12px;color:#666;line-height:1.4}
-.tarjeta .ver{margin-top:10px;background:#e60073;color:#fff;text-align:center;padding:9px;border-radius:15px;font-weight:bold;font-size:13px}
-.detalle{display:none;background:#fff;border:4px solid #e60073;border-radius:25px;padding:15px;margin-top:12px;box-shadow:5px 5px 0 #ff4da6}
-.detalle.active{display:block}
-.detalle img{width:100%;height:180px;object-fit:cover;border-radius:18px}
-.detalle h3{color:#e60073;margin:10px 0 5px}
-.detalle p{font-size:13px;color:#444;line-height:1.6}
-.detalle a{display:inline-block;background:#e60073;color:#fff;padding:10px 16px;border-radius:15px;text-decoration:none;font-weight:bold;margin-top:10px;margin-right:8px}
-.detalle a:last-child{background:#fff;color:#e60073;border:2px solid #e60073}
-.skills{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.skill{background:#fff;border:3px solid #ff8fc7;border-radius:20px;padding:12px}
-.skill b{color:#e60073;font-size:13px}
-.skill p{font-size:11px;color:#666}
-.skill .bar{height:10px;background:#ffe6f2;border-radius:20px;margin-top:6px;overflow:hidden}
-.skill .bar i{display:block;height:100%;background:linear-gradient(90deg,#ff4da6,#ffd700)}
-.about{background:#fff;border:4px dashed #e60073;border-radius:25px;padding:18px;text-align:center}
-.about p{font-size:13px;color:#444;line-height:1.7}
-footer{text-align:center;padding:20px;color:#8a0050;font-weight:bold;font-size:12px}
-@media(max-width:700px){.hero h1{font-size:40px}.perfil{flex-direction:column;text-align:center}.skills{grid-template-columns:1fr}}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif;}
+  body{background:#ffd6e8;color:#333;}
+  nav{
+    background:#ff4d8d;
+    padding:15px;
+    position:sticky;top:0;
+    display:flex;justify-content:center;gap:10px;flex-wrap:wrap;
+  }
+  nav a{
+    background:white;color:#ff4d8d;
+    text-decoration:none;padding:10px 18px;
+    border-radius:25px;font-weight:bold;
+  }
+  nav a:hover{background:#111;color:white;}
+  header{text-align:center;padding:40px 20px;}
+  header img{
+    width:230px;height:230px;object-fit:cover;
+    border-radius:50%;border:6px solid white;
+    box-shadow:0 0 0 6px #ff4d8d;
+  }
+  header h1{font-size:34px;margin-top:15px;color:#d6006b;}
+  header p{font-size:18px;margin-top:5px;}
+  section{
+    max-width:800px;margin:25px auto;background:white;
+    padding:30px;border-radius:30px;
+    border:4px dashed #ff8dc0;
+  }
+  h2{color:#ff4d8d;margin-bottom:15px;font-size:26px;}
+  .habilidades span{
+    display:inline-block;background:#ffd6e8;
+    padding:8px 15px;border-radius:20px;margin:5px;font-weight:bold;
+  }
+  .proyecto{background:#fff0f7;padding:15px;border-radius:15px;margin:10px 0;}
+  .btn{
+    display:inline-block;background:#ff4d8d;color:white;
+    padding:12px 25px;border-radius:25px;
+    text-decoration:none;font-weight:bold;margin-top:15px;
+  }
+  footer{text-align:center;padding:20px;font-weight:bold;color:#d6006b;}
 </style>
 </head>
 <body>
 
-<div class="topbar"><b>🐷 PEPPA WORLD</b><span>✨ by Angie Rojas</span></div>
+<nav>
+  <a href="#inicio">🏠 Inicio</a>
+  <a href="#sobre-mi">🐷 Sobre Mí</a>
+  <a href="#habilidades">⭐ Habilidades</a>
+  <a href="#proyectos">🎀 Proyectos</a>
+  <a href="#contacto">💌 Contacto</a>
+</nav>
 
-<div class="hero">
-<h1>PEPPA<br><i>WORLD</i></h1>
-<p>ANGIE VALENTINA ROJAS NIETO • GIRARDOT 🇨🇴 • SALTA EN CHARCOS CONMIGO</p>
-</div>
+<header id="inicio">
+  <img src="foto.jpg" alt="Angie Valentina Rojas Nieto">
+  <h1>🐷 Angie Valentina Rojas Nieto 🐷</h1>
+  <p>18 años | Flandes, Tolima - Colombia</p>
+  <p>Estudiante de Inglés y ADSO en el SENA</p>
+  <a class="btn" href="#contacto">Contáctame</a>
+</header>
 
-<div class="perfil">
-<div class="marco"><img class="yo" src="yo.jpg" onerror="this.src='peppa1.png'"><div class="corazon">💖</div></div>
-<div>
-<h2>Hola, soy Angie 💖</h2>
-<p>No soy como los demás. Yo creo páginas que parecen juegos, con mucho rosado, mucha Peppa y mucha diversión. Soy de Girardot y mi sueño es dejar a todos con la boca abierta.</p>
-<div class="btns"><button onclick="document.getElementById('proyectos').scrollIntoView({behavior:'smooth'})">Ver mis proyectos 🐷</button><button onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Conóceme más</button></div>
-</div>
-</div>
+<section id="sobre-mi">
+  <h2>🐷 Sobre Mí</h2>
+  <p>Hola, soy Angie Valentina Rojas Nieto, tengo 18 años y vivo en Flandes, Tolima.</p>
+  <p>Estudio Inglés y Análisis y Desarrollo de Software (ADSO) en el SENA. Me encanta aprender, crear proyectos y mejorar cada día.</p>
+  <p><b>Mi objetivo:</b> Ser desarrolladora de software y crear páginas bonitas como esta.</p>
+</section>
 
-<div class="seccion" id="proyectos">
-<h2>🐷 Mis proyectos con fotos</h2>
-<p>👉 Desliza para el lado y dale click a uno para verlo grande 👉</p>
-<div class="carrusel">
-<div class="tarjeta" onclick="abrir('p1')"><img src="peppa1.png"><div class="cuerpo"><small>HTML • CSS • JS</small><h3>Calculadora Sencilla</h3><p>Mi primera calculadora, suma, resta, multiplica y divide.</p><div class="ver">Ver grande 💖</div></div></div>
-<div class="tarjeta" onclick="abrir('p2')"><img src="peppa2.png"><div class="cuerpo"><small>HTML • CSS • JS</small><h3>Calculadora de Ejercicios</h3><p>Para hacer tareas de mate sin llorar.</p><div class="ver">Ver grande 💖</div></div></div>
-<div class="tarjeta" onclick="abrir('p3')"><img src="peppa1.png"><div class="cuerpo"><small>LÓGICA</small><h3>Suite Lógica Web</h3><p>Retos de lógica para entrenar el cerebro.</p><div class="ver">Ver grande 💖</div></div></div>
-<div class="tarjeta" onclick="abrir('p4')"><img src="peppa2.png"><div class="cuerpo"><small>TIENDA</small><h3>Productos de Belleza</h3><p>Mi tienda cute de maquillaje.</p><div class="ver">Ver grande 💖</div></div></div>
-<div class="tarjeta" onclick="abrir('p5')"><img src="peppa1.png"><div class="cuerpo"><small>TIC</small><h3>MATRIX_TIC</h3><p>Tecnología e innovación con estilo.</p><div class="ver">Ver grande 💖</div></div></div>
-<div class="tarjeta" onclick="abrir('p6')"><img src="peppa2.png"><div class="cuerpo"><small>PRIMER PASO</small><h3>Mi Hola Mundo</h3><p>Donde todo empezó.</p><div class="ver">Ver grande 💖</div></div></div>
-</div>
+<section id="habilidades">
+  <h2>⭐ Mis Habilidades</h2>
+  <div class="habilidades">
+    <span>HTML</span><span>CSS</span><span>JavaScript</span>
+    <span>Python</span><span>Git y GitHub</span>
+    <span>Bases de Datos</span><span>Inglés</span>
+    <span>Trabajo en equipo</span><span>Creatividad</span>
+    <span>Responsabilidad</span>
+  </div>
+</section>
 
-<div id="detalle" class="detalle"></div>
-</div>
+<section id="proyectos">
+  <h2>🎀 Mis Proyectos</h2>
+  <div class="proyecto">
+    <h3>🐷 Mi Portafolio Peppa Style</h3>
+    <p>Mi página personal estilo Peppa Pig, pero con mi información y mi foto.</p>
+  </div>
+  <div class="proyecto">
+    <h3>💻 Proyecto ADSO - SENA</h3>
+    <p>Proyectos de Análisis y Desarrollo de Software donde practico programación.</p>
+  </div>
+  <div class="proyecto">
+    <h3>📚 Proyecto de Inglés</h3>
+    <p>Prácticas y trabajos de inglés para mi formación.</p>
+  </div>
+</section>
 
-<div class="seccion">
-<h2>⭐ Mis super poderes</h2>
-<p>Esto es lo que sé hacer, y lo hago con amor</p>
-<div class="skills">
-<div class="skill"><b>🐷 HTML - 90%</b><p>Armo la estructura de todo.</p><div class="bar"><i style="width:90%"></i></div></div>
-<div class="skill"><b>🎨 CSS - 85%</b><p>Le pongo el rosado y lo cute.</p><div class="bar"><i style="width:85%"></i></div></div>
-<div class="skill"><b>💻 JavaScript - 70%</b><p>Hago que todo se mueva.</p><div class="bar"><i style="width:70%"></i></div></div>
-<div class="skill"><b>🌸 Creatividad - 100%</b><p>Nadie tiene ideas como yo.</p><div class="bar"><i style="width:100%"></i></div></div>
-</div>
-</div>
+<section id="contacto">
+  <h2>💌 Contacto</h2>
+  <p>📍 Flandes, Tolima - Colombia</p>
+  <p>📞 3114515921</p>
+  <p>📧 rojasnietoangievalentina2@gmail.com</p>
+  <a class="btn" href="mailto:rojasnietoangievalentina2@gmail.com">Enviarme un correo</a>
+  <br><br>
+  <a class="btn" href="#inicio">Volver al inicio ⬆️</a>
+</section>
 
-<div class="seccion" id="about">
-<h2>💖 About Me, la real</h2>
-<div class="about"><p>Hola! Soy <b style="color:#e60073">Angie Valentina Rojas Nieto</b>, de Girardot, Colombia.<br><br>Yo no quiero ser como los demás programadores aburridos. Yo quiero que cuando entres a mi página sientas que entraste a un juego de Peppa. Me encanta saltar en charcos, el rosado y hacer que la gente sonría con lo que creo.<br><br>📍 Girardot, Cundinamarca 🇨🇴<br>🐷 Mi frase: "Si no es cute, no es Angie"</p></div>
-</div>
+<footer>© 2026 Angie Valentina Rojas Nieto - Hecho con ❤️ estilo Peppa</footer>
 
-<footer>Hecho con mucho amor y barro rosado por Angie Rojas 💖🐷 © 2026<br>Original, no copia. ¡PEPPA WORLD es solo mío!</footer>
-
-<script>
-const datos={
-p1:{img:'peppa1.png',titulo:'🐷 Calculadora Sencilla',texto:'Mi primera calculadora. Sirve para sumar, restar, multiplicar y dividir. La hice con HTML, CSS y JavaScript y funciona de verdad en el celular.',link:'https://rojasnietoangievalentina2-pixel.github.io/calculadora-sencilla/',codigo:'https://github.com/rojasnietoangievalentina2-pixel/calculadora-sencilla'},
-p2:{img:'peppa2.png',titulo:'🧮 Calculadora de Ejercicios',texto:'Esta es para las tareas. Te ayuda con ejercicios de matemáticas como áreas y promedios. Pronto la termino.',link:'#',codigo:'#'},
-p3:{img:'peppa1.png',titulo:'💡 Suite Lógica Web',texto:'Juegos y retos de lógica para entrenar el cerebro. Si te gusta pensar, esta es para ti.',link:'https://rojasnietoangievalentina2-pixel.github.io/suite_logica_web/',codigo:'https://github.com/rojasnietoangievalentina2-pixel/suite_logica_web'},
-p4:{img:'peppa2.png',titulo:'💄 Productos de Belleza',texto:'Mi tiendita cute de belleza. Catálogo rosado con productos que me encantan.',link:'https://rojasnietoangievalentina2-pixel.github.io/productos-de-belleza-y-cuidado-personal-/',codigo:'https://github.com/rojasnietoangievalentina2-pixel/productos-de-belleza-y-cuidado-personal-'},
-p5:{img:'peppa1.png',titulo:'💚 MATRIX_TIC',texto:'Mi proyecto de tecnología e innovación. Aquí muestro lo que aprendo en TIC.',link:'#',codigo:'#'},
-p6:{img:'peppa2.png',titulo:'👋 Mi Hola Mundo',texto:'Donde todo empezó. Mi primer programa en la vida. Sin esto, no existiría PEPPA WORLD.',link:'#',codigo:'#'}
-};
-function abrir(id){
-  const d=datos[id];
-  document.getElementById('detalle').innerHTML=`<img src="${d.img}"><h3>${d.titulo}</h3><p>${d.texto}</p><a href="${d.link}" target="_blank">Ver Demo ↗</a><a href="${d.codigo}" target="_blank">Ver Código</a>`;
-  document.getElementById('detalle').classList.add('active');
-  document.getElementById('detalle').scrollIntoView({behavior:'smooth'});
-}
-</script>
 </body>
 </html>
