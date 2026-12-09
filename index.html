@@ -7,14 +7,18 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI', Arial, sans-serif;}
   body{background:#fff0f6;color:#333;}
-  /* NAVEGACION */
+  /* ===== NAVEGACION - BOTONES IGUALES ===== */
   nav{background:#ff007f;padding:14px 25px;position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;}
   nav b{color:white;font-size:20px;}
   nav div{display:flex;gap:8px;flex-wrap:wrap;}
-  nav a{background:white;color:#ff007f;text-decoration:none;padding:8px 14px;border-radius:20px;font-weight:bold;font-size:14px;}
-  nav a:hover{background:#111;color:white;}
-  /* HERO - HOLA SOY ANGIE MEJORADO */
-  .hero{max-width:1000px;margin:35px auto;background:white;border-radius:30px;overflow:hidden;display:flex;box-shadow:0 15px 40px rgba(255,0,127,0.15);}
+  nav a{
+    background:white;color:#ff007f;text-decoration:none;
+    width:105px;height:38px;display:flex;align-items:center;justify-content:center;
+    border-radius:20px;font-weight:bold;font-size:14px;border:2px solid white;
+  }
+  nav a:hover{background:#111;color:white;border-color:#111;}
+  /* ===== HERO ===== */
+  .hero{max-width:1000px;margin:35px auto;background:white;border:3px solid #ff007f;border-radius:30px;overflow:hidden;display:flex;box-shadow:0 15px 40px rgba(255,0,127,0.15);}
   .hero-foto{width:42%;min-height:380px;position:relative;background:#ffd6e8;}
   .hero-foto img{width:100%;height:100%;object-fit:cover;display:block;}
   .hero-foto span{position:absolute;bottom:15px;left:15px;background:#ff007f;color:white;padding:8px 14px;border-radius:20px;font-weight:bold;font-size:13px;}
@@ -23,34 +27,45 @@
   .hero-texto h1{font-size:38px;line-height:1.1;margin:15px 0 10px;}
   .hero-texto h1 i{color:#ff007f;font-style:normal;}
   .hero-texto p{color:#666;line-height:1.6;}
-  /* DATOS ORGANIZADOS - EDAD Y ESTUDIO BIEN PUESTOS */
   .datos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0;}
-  .dato{background:#fff5fa;border:1px solid #ffd6e8;padding:12px 14px;border-radius:15px;}
+  .dato{background:#fff5fa;border:2px solid #ffd6e8;padding:12px 14px;border-radius:15px;text-align:center;}
   .dato small{color:#999;font-weight:bold;font-size:11px;letter-spacing:1px;}
   .dato b{display:block;font-size:16px;margin-top:3px;color:#222;}
-  .btn-rosa{display:inline-block;background:#ff007f;color:white;padding:12px 24px;border-radius:25px;text-decoration:none;font-weight:bold;}
-  .btn-negro{display:inline-block;background:#111;color:white;padding:12px 24px;border-radius:25px;text-decoration:none;font-weight:bold;margin-left:8px;}
-  /* SECCIONES */
+  /* BOTONES HERO IGUALES */
+  .botones-hero{display:flex;gap:10px;flex-wrap:wrap;}
+  .btn-rosa,.btn-negro{flex:1;min-width:180px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:25px;text-decoration:none;font-weight:bold;text-align:center;}
+  .btn-rosa{background:#ff007f;color:white;}
+  .btn-negro{background:#111;color:white;}
+  /* ===== SECCIONES CON RECUADRO ===== */
   section{max-width:1000px;margin:30px auto;padding:0 20px;}
   h2{font-size:27px;margin-bottom:5px;}
   h2 i{color:#ff007f;font-style:normal;}
   .sub{color:#888;margin-bottom:18px;}
-  /* PROYECTOS CON TUS FOTOS DE PEPPA - NO BORRADAS */
-  .grid-proyectos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
-  .proyecto{background:white;border-radius:20px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,0.07);}
+  .caja{background:white;padding:25px;border-radius:25px;box-shadow:0 8px 20px rgba(0,0,0,0.06);margin-bottom:20px;border:3px solid #ff007f;}
+  .skills{display:flex;flex-wrap:wrap;gap:10px;}
+  .skills span{
+    background:#ffe3ef;padding:10px 15px;border-radius:20px;font-weight:bold;color:#7a0040;
+    border:2px solid #ffb3d6;flex:1;min-width:110px;text-align:center;
+  }
+  /* ===== PROYECTOS - BOTONES TODOS IGUALES ===== */
+  .grid-proyectos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;align-items:stretch;}
+  .proyecto{background:white;border:3px solid #ff007f;border-radius:20px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,0.07);display:flex;flex-direction:column;}
   .proyecto img{width:100%;height:170px;object-fit:cover;display:block;}
-  .proyecto .txt{padding:16px;}
-  .proyecto span{background:#ffe3ef;color:#ff007f;padding:4px 10px;border-radius:15px;font-size:11px;font-weight:bold;}
-  .proyecto h3{margin:10px 0 5px;}
-  .proyecto p{color:#666;font-size:14px;line-height:1.5;}
-  .proyecto a{display:block;background:#ff007f;color:white;text-align:center;padding:11px;margin:0 16px 16px;text-decoration:none;font-weight:bold;border-radius:25px;}
-  /* HABILIDADES Y CONTACTO */
-  .caja{background:white;padding:25px;border-radius:25px;box-shadow:0 8px 20px rgba(0,0,0,0.06);margin-bottom:20px;}
-  .skills span{display:inline-block;background:#ffe3ef;padding:9px 15px;border-radius:20px;margin:5px;font-weight:bold;color:#7a0040;}
-  .contacto{background:#111;color:white;padding:30px;border-radius:25px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px;}
+  .proyecto .txt{padding:16px;flex:1;display:flex;flex-direction:column;}
+  .proyecto span{background:#ffe3ef;color:#ff007f;padding:5px 10px;border-radius:15px;font-size:11px;font-weight:bold;align-self:flex-start;}
+  .proyecto h3{margin:10px 0 5px;min-height:44px;}
+  .proyecto p{color:#666;font-size:14px;line-height:1.5;flex:1;}
+  .proyecto a{
+    display:flex;align-items:center;justify-content:center;
+    background:#ff007f;color:white;height:46px;margin:0 16px 16px;
+    text-decoration:none;font-weight:bold;border-radius:25px;
+  }
+  .proyecto a:hover{background:#111;}
+  /* CONTACTO CON RECUADRO */
+  .contacto{background:#111;color:white;padding:30px;border-radius:25px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px;border:3px solid #ff007f;}
   .contacto p{color:#ddd;margin:6px 0;}
   footer{text-align:center;padding:25px;color:#999;}
-  @media(max-width:700px){.hero{flex-direction:column;}.hero-foto,.hero-texto{width:100%;}.hero-foto{height:320px;min-height:320px;}}
+  @media(max-width:700px){.hero{flex-direction:column;}.hero-foto,.hero-texto{width:100%;}.hero-foto{height:320px;min-height:320px;} nav a{width:90px;}}
 </style>
 </head>
 <body>
@@ -65,27 +80,25 @@
   </div>
 </nav>
 
-<!-- HOLA SOY ANGIE - CON TU FOTO -->
 <div class="hero" id="inicio">
   <div class="hero-foto">
-    <img src="foto.jpeg" alt="Angie Valentina Rojas Nieto">
+    <img src="foto.jpg" alt="Angie Valentina Rojas Nieto">
     <span>✨ Angie Valentina</span>
   </div>
   <div class="hero-texto">
     <span>PORTAFOLIO PERSONAL • PEPPA WORLD</span>
     <h1>Hola, soy <i>Angie Valentina</i> Rojas Nieto</h1>
     <p>Bienvenida a mi mundo. Me encanta crear, aprender y hacer páginas que se sientan divertidas y con mucho estilo.</p>
-
-    <!-- EDAD Y ESTUDIO ORGANIZADOS -->
     <div class="datos">
       <div class="dato"><small>🎂 EDAD</small><b>18 años</b></div>
       <div class="dato"><small>📍 UBICACIÓN</small><b>Flandes, Tolima</b></div>
       <div class="dato"><small>🎓 FORMACIÓN</small><b>ADSO • SENA</b></div>
       <div class="dato"><small>🌍 IDIOMA</small><b>Inglés</b></div>
     </div>
-
-    <a class="btn-rosa" href="#proyectos">Ver mis proyectos</a>
-    <a class="btn-negro" href="#contacto">Contactarme</a>
+    <div class="botones-hero">
+      <a class="btn-rosa" href="#proyectos">Ver mis proyectos</a>
+      <a class="btn-negro" href="#contacto">Contactarme</a>
+    </div>
   </div>
 </div>
 
@@ -101,30 +114,31 @@
   </div>
 </section>
 
-<!-- PROYECTOS CON TUS FOTOS DE PEPPA -->
 <section id="proyectos">
-  <h2>Mis <i>Proyectos</i></h2>
-  <p class="sub">Con mis fotos de Peppa que ya tienes en tu carpeta, no se borró ninguna.</p>
-  <div class="grid-proyectos">
-    <div class="proyecto">
-      <img src="peppa1.png" alt="Proyecto 1">
-      <div class="txt"><span>HTML • CSS • JS</span><h3>Calculadora Sencilla</h3><p>Suma, resta, multiplica y divide fácil y rápido.</p></div>
-      <a href="#">Ver grande ✨</a>
-    </div>
-    <div class="proyecto">
-      <img src="peppa2.png" alt="Proyecto 2">
-      <div class="txt"><span>HTML • CSS • JS</span><h3>Calculadora de Ejercicios</h3><p>Para hacer tareas sin complicarse.</p></div>
-      <a href="#">Ver grande ✨</a>
-    </div>
-    <div class="proyecto">
-      <img src="peppa1.png" alt="Proyecto 3">
-      <div class="txt"><span>LÓGICA</span><h3>Suite Lógica Web</h3><p>Retos de lógica para entrenar el cerebro.</p></div>
-      <a href="#">Ver grande ✨</a>
-    </div>
-    <div class="proyecto">
-      <img src="peppa2.png" alt="Proyecto 4">
-      <div class="txt"><span>TIENDA</span><h3>Productos de Belleza</h3><p>Mi tienda cute de maquillaje y más.</p></div>
-      <a href="#">Ver grande ✨</a>
+  <div class="caja">
+    <h2>Mis <i>Proyectos</i></h2>
+    <p class="sub">Con mis fotos de Peppa que ya tienes en tu carpeta, no se borró ninguna.</p>
+    <div class="grid-proyectos">
+      <div class="proyecto">
+        <img src="peppa1.png" alt="Proyecto 1">
+        <div class="txt"><span>HTML • CSS • JS</span><h3>Calculadora Sencilla</h3><p>Suma, resta, multiplica y divide fácil y rápido.</p></div>
+        <a href="#">Ver grande ✨</a>
+      </div>
+      <div class="proyecto">
+        <img src="peppa2.png" alt="Proyecto 2">
+        <div class="txt"><span>HTML • CSS • JS</span><h3>Calculadora de Ejercicios</h3><p>Para hacer tareas sin complicarse.</p></div>
+        <a href="#">Ver grande ✨</a>
+      </div>
+      <div class="proyecto">
+        <img src="peppa1.png" alt="Proyecto 3">
+        <div class="txt"><span>LÓGICA</span><h3>Suite Lógica Web</h3><p>Retos de lógica para entrenar el cerebro.</p></div>
+        <a href="#">Ver grande ✨</a>
+      </div>
+      <div class="proyecto">
+        <img src="peppa2.png" alt="Proyecto 4">
+        <div class="txt"><span>TIENDA</span><h3>Productos de Belleza</h3><p>Mi tienda cute de maquillaje y más.</p></div>
+        <a href="#">Ver grande ✨</a>
+      </div>
     </div>
   </div>
 </section>
