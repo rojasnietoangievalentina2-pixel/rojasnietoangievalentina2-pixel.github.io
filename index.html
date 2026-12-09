@@ -7,17 +7,11 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI', Arial, sans-serif;}
   body{background:#fff0f6;color:#333;}
-  /* ===== NAVEGACION - BOTONES IGUALES ===== */
   nav{background:#ff007f;padding:14px 25px;position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;}
   nav b{color:white;font-size:20px;}
   nav div{display:flex;gap:8px;flex-wrap:wrap;}
-  nav a{
-    background:white;color:#ff007f;text-decoration:none;
-    width:105px;height:38px;display:flex;align-items:center;justify-content:center;
-    border-radius:20px;font-weight:bold;font-size:14px;border:2px solid white;
-  }
+  nav a{background:white;color:#ff007f;text-decoration:none;width:105px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:20px;font-weight:bold;font-size:14px;border:2px solid white;}
   nav a:hover{background:#111;color:white;border-color:#111;}
-  /* ===== HERO ===== */
   .hero{max-width:1000px;margin:35px auto;background:white;border:3px solid #ff007f;border-radius:30px;overflow:hidden;display:flex;box-shadow:0 15px 40px rgba(255,0,127,0.15);}
   .hero-foto{width:42%;min-height:380px;position:relative;background:#ffd6e8;}
   .hero-foto img{width:100%;height:100%;object-fit:cover;display:block;}
@@ -31,37 +25,31 @@
   .dato{background:#fff5fa;border:2px solid #ffd6e8;padding:12px 14px;border-radius:15px;text-align:center;}
   .dato small{color:#999;font-weight:bold;font-size:11px;letter-spacing:1px;}
   .dato b{display:block;font-size:16px;margin-top:3px;color:#222;}
-  /* BOTONES HERO IGUALES */
   .botones-hero{display:flex;gap:10px;flex-wrap:wrap;}
-  .btn-rosa,.btn-negro{flex:1;min-width:180px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:25px;text-decoration:none;font-weight:bold;text-align:center;}
+  .btn-rosa,.btn-negro{flex:1;min-width:180px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:25px;text-decoration:none;font-weight:bold;}
   .btn-rosa{background:#ff007f;color:white;}
   .btn-negro{background:#111;color:white;}
-  /* ===== SECCIONES CON RECUADRO ===== */
   section{max-width:1000px;margin:30px auto;padding:0 20px;}
   h2{font-size:27px;margin-bottom:5px;}
   h2 i{color:#ff007f;font-style:normal;}
   .sub{color:#888;margin-bottom:18px;}
   .caja{background:white;padding:25px;border-radius:25px;box-shadow:0 8px 20px rgba(0,0,0,0.06);margin-bottom:20px;border:3px solid #ff007f;}
   .skills{display:flex;flex-wrap:wrap;gap:10px;}
-  .skills span{
-    background:#ffe3ef;padding:10px 15px;border-radius:20px;font-weight:bold;color:#7a0040;
-    border:2px solid #ffb3d6;flex:1;min-width:110px;text-align:center;
-  }
-  /* ===== PROYECTOS - BOTONES TODOS IGUALES ===== */
-  .grid-proyectos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;align-items:stretch;}
+  .skills span{background:#ffe3ef;padding:10px 15px;border-radius:20px;font-weight:bold;color:#7a0040;border:2px solid #ffb3d6;flex:1;min-width:110px;text-align:center;}
+  .grid-proyectos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;align-items:stretch;}
   .proyecto{background:white;border:3px solid #ff007f;border-radius:20px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,0.07);display:flex;flex-direction:column;}
   .proyecto img{width:100%;height:170px;object-fit:cover;display:block;}
   .proyecto .txt{padding:16px;flex:1;display:flex;flex-direction:column;}
   .proyecto span{background:#ffe3ef;color:#ff007f;padding:5px 10px;border-radius:15px;font-size:11px;font-weight:bold;align-self:flex-start;}
   .proyecto h3{margin:10px 0 5px;min-height:44px;}
   .proyecto p{color:#666;font-size:14px;line-height:1.5;flex:1;}
-  .proyecto a{
-    display:flex;align-items:center;justify-content:center;
-    background:#ff007f;color:white;height:46px;margin:0 16px 16px;
-    text-decoration:none;font-weight:bold;border-radius:25px;
-  }
-  .proyecto a:hover{background:#111;}
-  /* CONTACTO CON RECUADRO */
+  /* LOS 2 BOTONES IGUALES POR PROYECTO */
+  .botones-proyecto{display:flex;gap:8px;padding:0 16px 16px;}
+  .btn-demo,.btn-codigo{flex:1;height:46px;display:flex;align-items:center;justify-content:center;border-radius:25px;text-decoration:none;font-weight:bold;font-size:14px;text-align:center;}
+  .btn-demo{background:#ff007f;color:white;}
+  .btn-codigo{background:white;color:#ff007f;border:2px solid #ff007f;}
+  .btn-demo:hover{background:#111;}
+  .btn-codigo:hover{background:#ff007f;color:white;}
   .contacto{background:#111;color:white;padding:30px;border-radius:25px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px;border:3px solid #ff007f;}
   .contacto p{color:#ddd;margin:6px 0;}
   footer{text-align:center;padding:25px;color:#999;}
@@ -70,21 +58,10 @@
 </head>
 <body>
 
-<nav>
-  <b>🐷 PEPPA WORLD</b>
-  <div>
-    <a href="#inicio">Inicio</a>
-    <a href="#sobre-mi">Sobre Mí</a>
-    <a href="#proyectos">Proyectos</a>
-    <a href="#contacto">Contacto</a>
-  </div>
-</nav>
+<nav><b>🐷 PEPPA WORLD</b><div><a href="#inicio">Inicio</a><a href="#sobre-mi">Sobre Mí</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a></div></nav>
 
 <div class="hero" id="inicio">
-  <div class="hero-foto">
-    <img src="foto.jpeg" alt="Angie Valentina Rojas Nieto">
-    <span>✨ Angie Valentina</span>
-  </div>
+  <div class="hero-foto"><img src="foto.jpeg" alt="Angie Valentina Rojas Nieto"><span>✨ Angie Valentina</span></div>
   <div class="hero-texto">
     <span>PORTAFOLIO PERSONAL • PEPPA WORLD</span>
     <h1>Hola, soy <i>Angie Valentina</i> Rojas Nieto</h1>
@@ -95,65 +72,22 @@
       <div class="dato"><small>🎓 FORMACIÓN</small><b>ADSO • SENA</b></div>
       <div class="dato"><small>🌍 IDIOMA</small><b>Inglés</b></div>
     </div>
-    <div class="botones-hero">
-      <a class="btn-rosa" href="#proyectos">Ver mis proyectos</a>
-      <a class="btn-negro" href="#contacto">Contactarme</a>
-    </div>
+    <div class="botones-hero"><a class="btn-rosa" href="#proyectos">Ver mis proyectos</a><a class="btn-negro" href="#contacto">Contactarme</a></div>
   </div>
 </div>
 
-<section id="sobre-mi">
-  <div class="caja">
-    <h2>Sobre <i>Mí</i></h2>
-    <p style="color:#666;line-height:1.7;">Soy Angie Valentina Rojas Nieto, de Flandes, Tolima. Actualmente me estoy formando en <b>Análisis y Desarrollo de Software (ADSO) en el SENA</b> y fortaleciendo mi <b>Inglés</b>. Me gusta combinar lo creativo con la tecnología para crear proyectos que me representen.</p>
-    <br>
-    <h2>Mis <i>Habilidades</i></h2>
-    <div class="skills">
-      <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>GitHub</span><span>Bases de Datos</span><span>Inglés</span><span>Creatividad</span>
-    </div>
-  </div>
-</section>
+<section id="sobre-mi"><div class="caja"><h2>Sobre <i>Mí</i></h2><p style="color:#666;line-height:1.7;">Soy Angie Valentina Rojas Nieto, de Flandes, Tolima. Actualmente me estoy formando en <b>Análisis y Desarrollo de Software (ADSO) en el SENA</b> y fortaleciendo mi <b>Inglés</b>.</p><br><h2>Mis <i>Habilidades</i></h2><div class="skills"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>GitHub</span><span>Bases de Datos</span><span>Inglés</span><span>Creatividad</span></div></div></section>
 
-<section id="proyectos">
-  <div class="caja">
-    <h2>Mis <i>Proyectos</i></h2>
-    <p class="sub">Con mis fotos de Peppa que ya tienes en tu carpeta, no se borró ninguna.</p>
-    <div class="grid-proyectos">
-      <div class="proyecto">
-        <img src="peppa1.png" alt="Proyecto 1">
-        <div class="txt"><span>HTML • CSS • JS</span><h3>Calculadora Sencilla</h3><p>Suma, resta, multiplica y divide fácil y rápido.</p></div>
-        <a href="https://rojasnietoangievalentina2-pixel.github.io/calculadora-sencilla/">Ver grande ✨</a>
-      </div>
-      <div class="proyecto">
-        <img src="peppa2.png" alt="Proyecto 2">
-        <div class="txt"><span>HTML • CSS • JS</span><h3>Calculadora de Ejercicios</h3><p>Para hacer tareas sin complicarse.</p></div>
-        <a href="#">Ver grande ✨</a>
-      </div>
-      <div class="proyecto">
-        <img src="peppa1.png" alt="Proyecto 3">
-        <div class="txt"><span>LÓGICA</span><h3>Suite Lógica Web</h3><p>Retos de lógica para entrenar el cerebro.</p></div>
-        <a href="#">Ver grande ✨</a>
-      </div>
-      <div class="proyecto">
-        <img src="peppa2.png" alt="Proyecto 4">
-        <div class="txt"><span>TIENDA</span><h3>Productos de Belleza</h3><p>Mi tienda cute de maquillaje y más.</p></div>
-        <a href="#">Ver grande ✨</a>
-      </div>
-    </div>
+<section id="proyectos"><div class="caja"><h2>Mis <i>Proyectos</i></h2><p class="sub">Dale a Ver Demostración para probarlo, y a Ver Código para ver cómo lo hice.</p>
+  <div class="grid-proyectos">
+    <div class="proyecto"><img src="peppa1.png"><div class="txt"><span>HTML • CSS • JS</span><h3>Calculadora Sencilla</h3><p>Suma, resta, multiplica y divide fácil y rápido.</p></div><div class="botones-proyecto"><a class="btn-demo" href="calculadora-sencilla.html">👀 Ver Demostración</a><a class="btn-codigo" href="https://github.com/rojasnietoangievalentina2-pixel/rojasnietoangievalentina2-pixel.github.io/blob/main/calculadora-sencilla.html" target="_blank">&lt;/&gt; Ver Código</a></div></div>
+    <div class="proyecto"><img src="peppa2.png"><div class="txt"><span>HTML • CSS • JS</span><h3>Calculadora de Ejercicios</h3><p>Para hacer tareas sin complicarse.</p></div><div class="botones-proyecto"><a class="btn-demo" href="calculadora-ejercicios.html">👀 Ver Demostración</a><a class="btn-codigo" href="https://github.com/rojasnietoangievalentina2-pixel/rojasnietoangievalentina2-pixel.github.io/blob/main/calculadora-ejercicios.html" target="_blank">&lt;/&gt; Ver Código</a></div></div>
+    <div class="proyecto"><img src="peppa1.png"><div class="txt"><span>LÓGICA</span><h3>Suite Lógica Web</h3><p>Retos de lógica para entrenar el cerebro.</p></div><div class="botones-proyecto"><a class="btn-demo" href="logica.html">👀 Ver Demostración</a><a class="btn-codigo" href="https://github.com/rojasnietoangievalentina2-pixel/rojasnietoangievalentina2-pixel.github.io/blob/main/logica.html" target="_blank">&lt;/&gt; Ver Código</a></div></div>
+    <div class="proyecto"><img src="peppa2.png"><div class="txt"><span>TIENDA</span><h3>Productos de Belleza</h3><p>Mi tienda cute de maquillaje y más.</p></div><div class="botones-proyecto"><a class="btn-demo" href="tienda.html">👀 Ver Demostración</a><a class="btn-codigo" href="https://github.com/rojasnietoangievalentina2-pixel/rojasnietoangievalentina2-pixel.github.io/blob/main/tienda.html" target="_blank">&lt;/&gt; Ver Código</a></div></div>
   </div>
-</section>
+</div></section>
 
-<section id="contacto">
-  <div class="contacto">
-    <div><h2 style="color:white;">¿Hablamos? 💌</h2><p>Estoy abierta a aprender y a nuevos proyectos.</p></div>
-    <div>
-      <p>📍 Flandes, Tolima - Colombia</p>
-      <p>📞 3114515921</p>
-      <p>📧 rojasnietoangievalentina2@gmail.com</p>
-    </div>
-  </div>
-</section>
-
+<section id="contacto"><div class="contacto"><div><h2 style="color:white;">¿Hablamos? 💌</h2><p>Estoy abierta a aprender y a nuevos proyectos.</p></div><div><p>📍 Flandes, Tolima - Colombia</p><p>📞 3114515921</p><p>📧 rojasnietoangievalentina2@gmail.com</p></div></div></section>
 <footer>© 2026 Angie Valentina Rojas Nieto - Peppa World</footer>
 </body>
 </html>
